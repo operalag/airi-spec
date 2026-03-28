@@ -1,0 +1,28 @@
+{
+  "airi_version": "1.0",
+  "assessed_at": "2026-03-28T10:00:00Z",
+  "domain": "sgkb.ch",
+  "airi_score": 85,
+  "rating_band": "Excellent",
+  "dimensions": {
+    "crawlability": 83,
+    "llms_txt": 97,
+    "structured_data": 60,
+    "technical_basis": 83,
+    "content": 90,
+    "robots_txt": 87,
+    "aktualitaet": 83,
+    "marken_klarheit": 93
+  },
+  "models_used": [
+    "anthropic/claude-sonnet-4",
+    "google/gemini-2.5-flash",
+    "openai/gpt-4o"
+  ],
+  "benchmark": {
+    "industry": "Swiss Cantonal Banks",
+    "geography": "Switzerland",
+    "average_score": 66,
+    "sample_size": 24
+  }
+}

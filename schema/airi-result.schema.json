@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/operalag/airi-spec/schema/airi-result.schema.json",
+  "title": "AIRI Assessment Result",
+  "description": "Schema for an AI Readiness Index (AIRI) assessment result per AIRI Specification v1.0",
+  "type": "object",
+  "required": ["airi_version", "assessed_at", "domain", "airi_score", "rating_band", "dimensions", "models_used"],
+  "properties": {
+    "airi_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "AIRI Specification version"
+    },
+    "assessed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of the assessment"
+    },
+    "domain": {
+      "type": "string",
+      "description": "Domain of the assessed website"
+    },
+    "airi_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Overall AIRI Score (arithmetic mean of 8 dimensions)"
+    },
+    "rating_band": {
+      "type": "string",
+      "enum": ["Excellent", "Good", "Moderate", "Poor", "Critical"],
+      "description": "Rating band based on AIRI Score"
+    },
+    "dimensions": {
+      "type": "object",
+      "required": ["crawlability", "llms_txt", "structured_data", "technical_basis", "content", "robots_txt", "aktualitaet", "marken_klarheit"],
+      "properties": {
+        "crawlability": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "llms_txt": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "structured_data": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "technical_basis": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "content": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "robots_txt": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "aktualitaet": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "marken_klarheit": { "type": "integer", "minimum": 0, "maximum": 100 }
+      },
+      "additionalProperties": false
+    },
+    "models_used": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string" },
+      "description": "AI models used for consensus scoring (minimum 2)"
+    },
+    "benchmark": {
+      "type": "object",
+      "properties": {
+        "industry": { "type": "string" },
+        "geography": { "type": "string" },
+        "average_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "sample_size": { "type": "integer" }
+      },
+      "description": "Optional industry benchmark for context"
+    }
+  }
+}
